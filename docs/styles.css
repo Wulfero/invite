@@ -107,7 +107,7 @@ html:not(.js) .countdown { display: none; }
 .rsvp { position: relative; z-index: 2; margin-top: 10px; padding: 0 10%; }
 .rsvp-button { background: var(--swatch-royal); color: var(--paper); min-width: 78%; white-space: nowrap; }
 .rsvp-button::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(110deg, transparent 44%, #ffffff35 50%, transparent 56%); transform: translateX(-75%); animation: shimmer 9s 2s ease-in-out infinite; pointer-events: none; }
-.floral-footer { position: relative; height: clamp(62px, 17vw, 95px); z-index: -1; }
+.floral-footer { position: relative; height: clamp(150px, 40vw, 225px); z-index: -1; }
 .bottom-left { width: 18%; left: 0; bottom: 14%; --origin: left center; --sway: 8.6s; --delay: -3.8s; }
 .bottom-right { width: 25%; right: 0; bottom: 0; --origin: bottom right; --sway: 7.9s; --delay: -6s; }
 .bottom-garland { width: 75%; bottom: 0; left: 9%; --origin: bottom center; --sway: 9s; --delay: -2s; }
