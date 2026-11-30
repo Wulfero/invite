@@ -79,13 +79,13 @@ html:not(.js) .countdown { display: none; }
 .brush-heading > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 .brush-heading h2 { letter-spacing: .18em; }
 .itinerary-left { left: 0; top: -7px; width: 12%; --sway: 7.3s; --delay: -5s; }
-.timeline { position: relative; text-align: left; list-style: none; margin: 0 13% 0 18%; padding: 0 0 0 8%; }
+.timeline { position: relative; text-align: left; list-style: none; margin: 0 6% 0 18%; padding: 0 0 0 8%; }
 .timeline::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 20px; width: 1px; background: var(--ink); transform-origin: top; }
 .timeline li { display: flex; align-items: center; gap: 15px; position: relative; min-height: clamp(39px, 10.5vw, 59px); padding-bottom: 3px; }
-.timeline li::before { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); left: calc(-13.12% - 3px); top: 17px; }
+.timeline li::before { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); left: calc(-11.76% - 3px); /* = padding 8% / li width 68% */ top: 17px; }
 .timeline-badge { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(ellipse at 40% 25%, #d2f0ff, #a6e1fb); }
 .timeline-badge .icon { width: 25px; margin: 0; }
-.timeline p { font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
+.timeline p { display: grid; grid-template-columns: auto auto 1fr; column-gap: .25em; align-items: baseline; font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
 .timeline p strong { font-weight: 700; white-space: nowrap; }
 .timeline p span { font-weight: 600; font-style: italic; }
 .wave-band { position: absolute; top: -7px; left: 0; width: 100%; height: 68px; z-index: -1; opacity: .68; overflow: visible; }
@@ -95,8 +95,9 @@ html:not(.js) .countdown { display: none; }
 .dress-code h2 { letter-spacing: .045em; }
 .dress-style { font-size: clamp(17px, 4.4vw, 24px); margin-top: 2px; }
 .dress-copy { margin: 5px auto 0; font-size: clamp(12px, 3.25vw, 18px); }
-.swatches { display: flex; justify-content: center; list-style: none; padding: 0; margin: 10px auto 0; gap: 9px; }
-.swatch { width: clamp(26px, 6.8vw, 38px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 8px #ffffff16; }
+.swatches { display: flex; justify-content: center; align-items: center; list-style: none; padding: 2px 0; margin: 10px auto 0; gap: 9px; }
+/* Explicit height: iOS Safari can mis-size aspect-ratio flex items and clip the circles. */
+.swatch { --size: clamp(26px, 6.8vw, 38px); flex: none; width: var(--size); height: var(--size); border-radius: 50%; box-shadow: inset 0 0 8px #ffffff16; }
 .royal { background: var(--swatch-royal); }.sky { background: var(--sky); }.sage { background: var(--sage); }.sand { background: var(--sand); }
 .registry { position: relative; margin: 17px auto 0; padding: 0 20%; }
 .registry .icon { width: 28px; }
