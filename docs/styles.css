@@ -85,7 +85,10 @@ html:not(.js) .countdown { display: none; }
 .timeline li::before { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); left: calc(-11.76% - 3px); /* = padding 8% / li width 68% */ top: 17px; }
 .timeline-badge { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(ellipse at 40% 25%, #d2f0ff, #a6e1fb); }
 .timeline-badge .icon { width: 25px; margin: 0; }
-.timeline p { display: grid; grid-template-columns: auto auto 1fr; column-gap: .25em; align-items: baseline; font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
+/* Flex (not grid-in-flex, which Safari sizes inconsistently): the description wraps under its own first word. */
+.timeline p { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: .25em; font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
+.timeline p strong, .timeline p .dash { flex: none; }
+.timeline p span:last-child { flex: 1 1 0; min-width: 0; }
 .timeline p strong { font-weight: 700; white-space: nowrap; }
 .timeline p span { font-weight: 600; font-style: italic; }
 .wave-band { position: absolute; top: -7px; left: 0; width: 100%; height: 68px; z-index: -1; opacity: .68; overflow: visible; }
