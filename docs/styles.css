@@ -85,7 +85,10 @@ html:not(.js) .countdown { display: none; }
 .timeline li::before { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); left: calc(-11.76% - 3px); /* = padding 8% / li width 68% */ top: 17px; }
 .timeline-badge { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(ellipse at 40% 25%, #d2f0ff, #a6e1fb); }
 .timeline-badge .icon { width: 25px; margin: 0; }
-.timeline p { display: grid; grid-template-columns: auto auto 1fr; column-gap: .25em; align-items: baseline; font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
+/* Flex (not grid-in-flex, which Safari sizes inconsistently): the description wraps under its own first word. */
+.timeline p { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: .25em; font-family: var(--heading); font-size: clamp(16px, 4.1vw, 23px); line-height: 1.05; }
+.timeline p strong, .timeline p .dash { flex: none; }
+.timeline p span:last-child { flex: 1 1 0; min-width: 0; }
 .timeline p strong { font-weight: 700; white-space: nowrap; }
 .timeline p span { font-weight: 600; font-style: italic; }
 .wave-band { position: absolute; top: -7px; left: 0; width: 100%; height: 68px; z-index: -1; opacity: .68; overflow: visible; }
@@ -102,9 +105,9 @@ html:not(.js) .countdown { display: none; }
 .registry { position: relative; z-index: 2; margin: 20px auto 0; padding: 0 20%; }
 .registry .icon { width: 28px; }
 .registry p { margin-top: 4px; font-size: clamp(12px, 3.25vw, 18px); line-height: 1.07; }
-.button { display: inline-flex; justify-content: center; align-items: center; position: relative; overflow: hidden; min-height: 33px; padding: 6px 20px; border: 1px solid var(--ink); border-radius: 99px; font-family: var(--heading); font-weight: 700; font-size: clamp(13px, 3.6vw, 20px); letter-spacing: .055em; text-decoration: none; touch-action: manipulation; transition: transform .15s ease, opacity .15s ease; }
+.button { display: inline-flex; justify-content: center; align-items: center; position: relative; overflow: hidden; min-height: 33px; padding: 7px 21px; border: 0; box-shadow: inset 0 0 0 1px var(--ink); border-radius: 99px; font-family: var(--heading); font-weight: 700; font-size: clamp(13px, 3.6vw, 20px); letter-spacing: .055em; text-decoration: none; touch-action: manipulation; transition: transform .15s ease, opacity .15s ease; }
 .button:active { transform: scale(.97); }
-.registry-button { margin-top: 8px; white-space: nowrap; min-height: 28px; padding: 4px 18px; }
+.registry-button { margin-top: 8px; white-space: nowrap; min-height: 28px; padding: 5px 19px; }
 /* Drawn arrows: the ↗/→ characters render as emoji on iOS. */
 .btn-arrow { flex: none; width: .85em; height: .85em; margin-left: .4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .rsvp { position: relative; z-index: 2; margin-top: 18px; padding: 0 10%; }
@@ -124,14 +127,16 @@ html:not(.js) .countdown { display: none; }
 .opened .corner-left { animation: corner-left-in 1.2s .15s both; }
 .opened .corner-right { animation: corner-right-in 1.2s .3s both; }
 .motion-ready .reveal { opacity: 0; transform: translateY(16px); }
-.motion-ready .reveal.is-visible { animation: rise .75s var(--d, 0s) both; }
+/* backwards (not both): once finished, no transform lingers, so iOS Safari
+   doesn't keep a pixel-snapped layer that shaves off 1px borders and circle edges. */
+.motion-ready .reveal.is-visible { opacity: 1; transform: none; animation: rise .75s var(--d, 0s) backwards; }
 .motion-ready .reveal:not(.is-visible) .icon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .motion-ready .reveal.is-visible .icon path { stroke-dasharray: 1; animation: draw 1.1s var(--d, .15s) both; }
 .motion-ready .itinerary:not(.is-visible) .timeline::before { transform: scaleY(0); }
 .motion-ready .itinerary.is-visible .timeline::before { animation: line-in .9s .2s both; }
 .motion-ready .itinerary.is-visible li { animation: row-in .65s var(--d) both; }
 .motion-ready .itinerary.is-visible li::before { animation: pop .5s var(--d) both; }
-.motion-ready .dress-code.is-visible .swatch { animation: pop .6s var(--d) both; }
+.motion-ready .dress-code.is-visible .swatch { animation: pop .6s var(--d) backwards; }
 @supports (animation-timeline: view()) {
   .opened .hero-motion { animation: parallax linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
 }
