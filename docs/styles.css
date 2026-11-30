@@ -104,13 +104,15 @@ html:not(.js) .countdown { display: none; }
 .button { display: inline-flex; justify-content: center; align-items: center; position: relative; overflow: hidden; min-height: 33px; padding: 6px 20px; border: 1px solid var(--ink); border-radius: 99px; font-family: var(--heading); font-weight: 700; font-size: clamp(13px, 3.6vw, 20px); letter-spacing: .055em; text-decoration: none; touch-action: manipulation; transition: transform .15s ease, opacity .15s ease; }
 .button:active { transform: scale(.97); }
 .registry-button { margin-top: 8px; white-space: nowrap; min-height: 28px; padding: 4px 18px; }
+/* Drawn arrows: the ↗/→ characters render as emoji on iOS. */
+.btn-arrow { flex: none; width: .85em; height: .85em; margin-left: .4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .rsvp { position: relative; z-index: 2; margin-top: 10px; padding: 0 10%; }
 .rsvp-button { background: var(--swatch-royal); color: var(--paper); min-width: 78%; white-space: nowrap; }
 .rsvp-button::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(110deg, transparent 44%, #ffffff35 50%, transparent 56%); transform: translateX(-75%); animation: shimmer 9s 2s ease-in-out infinite; pointer-events: none; }
 .floral-footer { position: relative; height: clamp(140px, 36vw, 190px); z-index: -1; }
 .bottom-left { width: 18%; left: 0; bottom: 14%; --origin: left center; --sway: 8.6s; --delay: -3.8s; }
-.bottom-right { width: 25%; right: 0; bottom: 0; --origin: bottom right; --sway: 7.9s; --delay: -6s; }
-.bottom-garland { width: 75%; bottom: 0; left: 9%; --origin: bottom center; --sway: 9s; --delay: -2s; }
+.bottom-right { width: 25%; right: 0; bottom: 0; z-index: 0; --origin: bottom right; --sway: 7.9s; --delay: -6s; -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 28%); mask-image: linear-gradient(to right, transparent 12%, #000 28%); }
+.bottom-garland { width: 75%; bottom: 0; left: 9%; --origin: bottom center; --sway: 9s; --delay: -2s; /* The source art is cropped mid-flower on the right; fade it into the corner bouquet. */ -webkit-mask-image: linear-gradient(to left, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 14%); mask-composite: intersect; }
 
 /* The invitation remains readable without JavaScript or IntersectionObserver. */
 .js:not(.opened) .prelude span, .js:not(.opened) .name, .js:not(.opened) .hero-art, .js:not(.opened) .corner-left, .js:not(.opened) .corner-right { opacity: 0; }
